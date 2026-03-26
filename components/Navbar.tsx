@@ -1,23 +1,30 @@
-import {Box} from "lucide-react";
+import { Box } from "lucide-react";
+import { useOutletContext } from "react-router";
 import Button from "./ui/Button";
 
 const Navbar = () => {
+  const { isSignedIn, userName, signIn, signOut } =
+    useOutletContext<AuthContext>();
 
-  const isSignedIn = true;
-  const username = "user"
-
+  // Handle login / logout
   const handleAuthClick = async () => {
-    console.log("Auth clicked");
-  }
+    try {
+      isSignedIn ? await signOut() : await signIn();
+    } catch (error) {
+      console.error("Auth action failed:", error);
+    }
+  };
 
   return (
     <header className="navbar">
       <nav className="inner">
+        {/* Left */}
         <div className="left">
           <div className="brand">
-            <Box  className="logo" />
+            <Box className="logo" />
             <span className="name">Roomify</span>
           </div>
+
           <ul className="links">
             <a href="#">Product</a>
             <a href="#">Pricing</a>
@@ -26,26 +33,31 @@ const Navbar = () => {
           </ul>
         </div>
 
+        {/* Right */}
         <div className="actions">
           {isSignedIn ? (
-              <>
-                <span className="greeting">
-                  {username ? `Hi, ${username}` : "Signed In"}
-                </span>
-                <Button size="sm" className="btn" onClick={handleAuthClick}>Log Out</Button>
-              </>
+            <>
+              <span className="greeting">
+                {userName ? `Hi, ${userName}` : "Signed In"}
+              </span>
+              <Button size="sm" onClick={handleAuthClick}>
+                Log Out
+              </Button>
+            </>
           ) : (
             <>
-              <Button size="sm" variant="ghost" onClick={handleAuthClick}>Log In</Button>
-              <a href="#upload" className="cta">Get Started</a>
+              <Button size="sm" variant="ghost" onClick={handleAuthClick}>
+                Log In
+              </Button>
+              <a href="#upload" className="cta">
+                Get Started
+              </a>
             </>
-            )}
-
+          )}
         </div>
-
       </nav>
     </header>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;
