@@ -2,6 +2,8 @@ import type { Route } from "./+types/home";
 import Navbar from "../../components/Navbar";
 import Button from "../../components/ui/Button";
 import { ArrowRight, ArrowUpRight, Clock, Layers } from "lucide-react";
+import Upload from "../../components/Upload";
+import {useNavigate} from "react-router";
 
 // Page metadata
 export function meta({}: Route.MetaArgs) {
@@ -12,6 +14,15 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
+  const navigate = useNavigate();
+
+  // Redirect to visualizer after upload
+  const handleUploadComplete = () => {
+    const id = Date.now().toString();
+    navigate(`/visualizer/${id}`);
+    return true;
+  };
+
   return (
     <div className="home">
       {/* Top navigation */}
@@ -61,9 +72,7 @@ export default function Home() {
               <h3>Upload your floor plan</h3>
               <p>JPG, PNG up to 10MB</p>
             </div>
-
-            {/* TODO: Upload component */}
-            <p>Upload images</p>
+            <Upload onComplete={handleUploadComplete} />
           </div>
         </div>
       </section>
